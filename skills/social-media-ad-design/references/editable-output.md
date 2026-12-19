@@ -1,6 +1,6 @@
 # Editable output: Figma and Photoshop
 
-Load in step 8 when the user wants layered files. The HTML render stays the master for review; the editable file must match it.
+Load in step 7 when the user wants layered files. The HTML render stays the master for review; the editable file must match it.
 
 ## 1. From render to layers
 1. Render the approved HTML with `render.py`; it writes `<name>.layout.json` next to the PNG.
@@ -26,16 +26,16 @@ Load in step 8 when the user wants layered files. The HTML render stays the mast
 ## 4. Photoshop (native, through photoshop-mcp)
 Uses [photoshop-mcp](https://github.com/alisaitteke/photoshop-mcp) by Ali Sait Teke (MIT): Photoshop on Windows or macOS plus Node 18+. Install for Claude Code with `claude mcp add photoshop -- npx -y @alisaitteke/photoshop-mcp`; other agents add the same command to their MCP config. Photoshop must already be open.
 
-1. **Plan without the model:** `py <SKILL>/scripts/ps_plan.py plan exports/x.layout.json --psd <job>/designs/x.psd --out designs/x.ps-plan.json`. If the agent can list the server's tools, save the list to a file and add `--tools tools.txt`: steps the server doesn't offer move to `fallbacks`, never into the plan.
+1. **Plan without the model:** render with `render.py --art` first. It also writes `<name>-art.png`, everything except the live text, which the plan places as one locked artwork layer so drawings and shapes match the render. Then `py <SKILL>/scripts/ps_plan.py plan exports/x.layout.json --psd <job>/designs/x.psd --out designs/x.ps-plan.json`. If the agent can list the server's tools, save the list to a file and add `--tools tools.txt`: steps the server doesn't offer move to `fallbacks`, never into the plan.
 2. **Check first:** `photoshop_ping` (retry once on `extendscript_timeout` while Photoshop starts), then `photoshop_get_state`. Never touch the user's open documents: create a new one and pass its id as `document_id` on every call.
 3. **Fonts first:** save `photoshop_list_fonts` (with `query` per family) to a file and rerun `ps_plan.py plan … --fonts fonts.txt`. It stops if a font is missing: a missing font makes Photoshop fall back to a default face and drop the colour and text box. Install the font file with `photoshop_install_font`, or substitute with `--font-map "Young Serif=Georgia"` and tell the user.
 4. **Run the steps in order**, in one batch where the agent allows. Each text layer stays live text, each image becomes a smart object, the background layer is locked.
-5. **Verify:** save `photoshop_get_layers` output to a file and run `ps_plan.py verify designs/x.ps-plan.json layers.json`; then `photoshop_get_preview` and compare it with the render. Fix differences layer by layer.
+5. **Verify:** save `photoshop_get_layers` output to a file and run `ps_plan.py verify designs/x.ps-plan.json layers.json`; then export a PNG and run `ps_plan.py fidelity exports/x.png designs/x-photoshop.png`. It compares the pixels and names the areas that differ. A substituted font changes line breaks, so expect it to fail there: fix the box or size, or install the real font.
 6. **Grade and finish** with the server's recipes where they fit the art direction: `photoshop_recipe_apply_color_grade`, `photoshop_apply_noise` for grain, `photoshop_recipe_export_social_variants` or `photoshop_recipe_split_carousel` for formats and carousels. Each recipe is one undo step.
-7. **Revisions:** `ps_plan.py revise exports/old.layout.json exports/new.layout.json` lists only the layers that changed (select, edit text or style, move). Never rebuild the document for a copy change.
+7. **Revisions:** `ps_plan.py revise exports/old.layout.json exports/new.layout.json` finds layers by stable id (`headline-1 | …`, so keep the part before the bar) and lists only what changed: text, style, box, opacity, position, image. Removed layers are hidden, not deleted. New text makes Photoshop drop coloured or bold words, so the plan sets them again. Finish with `fidelity`: longer text can run into the layer below. Never rebuild the document for a copy change.
 8. **Save** the PSD and export PNGs, then run `design_validation.py` on the exports.
 
-Placed images keep their own pixel size: when a placed layer's bounds differ from the plan's box, scale it. If Photoshop isn't running or a step fails, say so, keep the HTML master as the delivery, and leave `ps_plan` output in the job folder for later. Generative tools (`generative_fill` and others) need an Adobe account; use them only when the user asks.
+Placed images keep their own pixel size, so the plan includes a scale step; check the bounds it gives. If Photoshop isn't running or a step fails, say so, keep the HTML master as the delivery, and leave `ps_plan` output in the job folder for later. Generative tools (`generative_fill` and others) need an Adobe account; use them only when the user asks.
 
 ## 5. Hand-off note
 Write in the delivery: tool and file link or path, fonts (with licence status), colour values, image sources and rights, which layers change per execution, and anything that differs from the HTML master.

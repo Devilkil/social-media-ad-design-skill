@@ -11,7 +11,7 @@ All of them are in [`skills/social-media-ad-design/scripts/`](../skills/social-m
 | `metadata_extraction.py` | URL → title, description, image, author, site, date, award-site credits (agency, client, CD…) | yes (respects robots.txt) |
 | `reference_dedup.py` | Collapses duplicates by canonical URL, title and perceptual image hash; optional drop of items already in KB | optional (images) |
 | `visual_analysis.py` | Palette, temperature, contrast, colourfulness, complexity, negative space, focal point, thirds-grid weight, symmetry, nearest format, hashes | only for URL images |
-| `render.py` | HTML → exact-size PNG per format (+ phone-scale thumbnail + layout map; `data-role`, `data-bleed`, `data-overlap`, `data-art` marks). Sets `data-format`/`data-ratio`/`--w`/`--h` so one file can recompose per format; warns on `fill=white/>`-style unquoted values that break SVG | fonts only |
+| `render.py` | HTML → exact-size PNG per format (+ phone-scale thumbnail + layout map; `data-role`, `data-bleed`, `data-overlap`, `data-art` marks; `--art` also writes the design without its live text, for Photoshop). Sets `data-format`/`data-ratio`/`--w`/`--h` so one file can recompose per format; warns on `fill=white/>`-style unquoted values that break SVG | fonts only |
 | `blender_kit.py` | Runs inside Blender: boxes, turned objects, glass, labels, printed paper (pages, tickets, notes), lights and camera for a photo-like still life | no |
 | `grain_bed.py` | Draws a bed of crumbs (soil, coffee, spice, gravel) as a transparent PNG to stand or bury objects in; colours, grain size and seed are options | no |
 | `design_validation.py` | Dimensions, safe zones (feed/story/reel/tiktok/reel-cover/landscape), contrast measured from the rendered letters, text touching text, cut-off or hidden text, images and fonts that failed to load, text half under a button, a cut-out whose rectangle still shows, headline or logo cut by Instagram's 3:4 profile grid, min type size, blurred text, Indian-script leading, letter-spacing and missing glyphs, margins, copy load, font families, hierarchy, missing logo, banned-default detector, clutter, thumbnail contrast. PASS / CHECK / FAIL / NOT CHECKED; exit 1 on the last two | no |
@@ -27,20 +27,23 @@ All of them are in [`skills/social-media-ad-design/scripts/`](../skills/social-m
 | `reference_board.py` | Numbered boards of 24 candidate images for visual inspection; `--mark` records inspected/shortlisted numbers so research counts stay honest | images |
 | `originality_check.py` | Compares designs to the job's references: same image (also cropped or mirrored), same layout in other colours or words, weight, palette; says when a match is tone and texture only. Exit 1 if flagged, 2 if nothing could be compared | images |
 | `contact_sheet.py` | Tiles directions or formats onto one board for comparison | no |
-| `concept_check.py` | Is the idea already common? Compares concepts by meaning with 2,907 studied ads and the category's overused ideas; flags directions that are too alike. FRESH / FAMILIAR / WORN | no |
+| `check.py` | One call per stage. `design` renders changed files, validates them, runs the slop checks and writes a 200 px thumbnail; `concepts`, `read` (the two-second test) and `budget` record the rest; `gate` refuses delivery if a required check is missing or failed, the job is over budget, or a budget is set and no usage was logged | fonts only |
+| `concept_check.py` | Is the idea already common? Compares concepts by meaning with 2,907 studied ads and the category's overused ideas; flags directions that are too alike. FRESH / FAMILIAR / WORN. `--embed` adds multilingual matching if you already have `sentence-transformers` and a model; it never downloads one | no |
 | `slop_check.py` | Flags generated-looking copy and styling in HTML, text or layout maps | no |
 | `brand_memory.py` | Keeps each client's rules, feedback and approved work; prints a short brief; checks designs against it | no |
 | `campaign_check.py` | Checks that a campaign's pieces share one system: type, logo, colours, margins, formats | no |
 | `layer_spec.py` | Turns a rendered design into named editable layers for Figma, or a Photoshop script | no |
-| `ps_plan.py` | Native Photoshop through photoshop-mcp: the exact calls to build an approved design, a layer check afterwards, and revisions that touch only changed layers | no |
-| `job_cost.py` | Tokens, tool calls, time and cache hits per job | no |
+| `ps_plan.py` | Native Photoshop through photoshop-mcp: the exact calls to build an approved design, a layer check afterwards, revisions that touch only changed layers, and `fidelity`, a pixel comparison of Photoshop's export with the render | no |
+| `job_cost.py` | Tokens, tool calls, time and cache hits per job. Anything not measured shows as n/a, never 0 | no |
 | `kb.py` | add / import / search (TF-IDF + filters) / similar (visual) / show / stats / export the reference library | only for URL images |
 
 Mistakes such as a missing file give one clear line and exit code 2.
 
 ## Known limits
 
-- `concept_check.py` and `pin_search.py --like` match words and related words, not true meaning. An idea described in very different words can slip through.
+- `concept_check.py` and `pin_search.py --like` match words and related words, not true meaning. An idea described in very different words can slip through, and ideas in Hindi or other non-Latin scripts match nothing. `--embed` is meant to help with that, but hasn't been measured yet.
+- The gate checks that the required checks ran and passed. It relies on the agent logging its tool calls honestly, and it can't tell whether an idea is good.
+- The Photoshop route was tested in Photoshop 2027 on Windows. The scripts pass their tests on macOS, but the Photoshop route hasn't been tried on a Mac.
 - `slop_check.py` finds habits. A gradient or a centred layout can be the idea; keep it if you can say why.
 - The image analysis measures things. It doesn't judge whether an ad is good.
 - The originality check finds the same picture when it is cropped, mirrored or slightly rotated, and similar layouts. It can miss collages, redrawn copies and large rotations.

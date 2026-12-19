@@ -14,17 +14,17 @@ You can also call it by name: `/social-media-ad-design` in Claude Code (`/social
 
 If something important is missing, it asks.
 
-## Modes
+## Tasks
 
-| Mode | Use it for | What it does |
+| Task | Use it for | What it does |
 |---|---|---|
-| Full assignment | Launches, campaigns, key visuals | All 11 steps and 6–10 concepts |
-| Quick creative | One post | Light research and 3–4 concepts |
+| Full assignment | Launches, campaigns, key visuals | All 11 steps, 3–10 concepts depending on depth |
+| Quick creative | One post | Light research and 2–4 concepts |
 | Revision | Feedback or a new format | Recomposes the approved design |
 | Research | References and competitor ads | A report with links and real counts |
 | Critique | An ad that isn't working | A score, reasons and fixes |
 
-It picks a mode from your request. Name one if you want to be sure.
+It picks the task from your request. Name one if you want to be sure.
 
 ## A typical campaign
 
@@ -68,13 +68,23 @@ python3 scripts/concept_check.py --category coffee "A cup of coffee drawn as a b
 claude mcp add photoshop -- npx -y @alisaitteke/photoshop-mcp
 ```
 
-For Codex or Cursor, add the same command (`npx -y @alisaitteke/photoshop-mcp`) to the agent's MCP config. Then say "build it in Photoshop". The skill plans the build with `ps_plan.py`, runs it in your open Photoshop, checks the layers and saves a PSD with live text and smart objects. If Photoshop isn't running, you still get the PNGs and the plan.
+For Codex or Cursor, add the same command (`npx -y @alisaitteke/photoshop-mcp`) to the agent's MCP config. Then say "build it in Photoshop". The skill plans the build with `ps_plan.py`, runs it in your open Photoshop, checks the layers, compares the result with the approved design and saves a PSD with live text and smart objects. If Photoshop isn't running, you still get the PNGs and the plan.
 
 **Figma:** connect a Figma MCP server and say "build it in Figma".
 
 ## Choose the depth
 
-Say "fast", "professional" or "advanced" in your request, or let the skill choose. Fast is for single posts and revisions; Advanced is for campaigns and launches.
+Say "fast", "professional" or "advanced" in your request, or let the skill choose. Fast is for single posts and revisions; Advanced is for campaigns and launches. Each depth has a tool-call budget (15, 35 or 80).
+
+## Checks before delivery
+
+At every depth the skill checks that the idea isn't worn out, validates the design, and asks someone who hasn't seen the reasoning what the ad says. You can see the result yourself:
+
+```bash
+python3 scripts/check.py gate my-job
+```
+
+It says FAIL and lists what is missing if a check was skipped, or if the job went over its budget.
 
 ## Search the reference library
 

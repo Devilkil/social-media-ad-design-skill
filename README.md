@@ -83,9 +83,10 @@ Practice ads made with this skill. The brands are invented. Under each is the id
 - **Designs properly.** Layout, typography (including Hindi and other Indian scripts), light, colour and art direction guides.
 - **Recomposes each format.** 1080×1350, 1080×1080, 1080×1920 and 1920×1080, with Story and Reel safe zones.
 - **Checks its work.** Scripts measure contrast, text size, overlaps, cut-off text, missing fonts and similarity to the references.
+- **Can't quietly skip a check.** A gate refuses delivery until the idea, design and two-second checks have passed and the job is within budget.
 - **Remembers each client.** Rules, feedback, rejected ideas and approved work carry over to the next job.
 - **Keeps campaigns consistent.** It checks type, logo, colour and margins across every piece and format.
-- **Works inside Photoshop.** Through [photoshop-mcp](https://github.com/alisaitteke/photoshop-mcp) it builds native PSDs with live text, smart objects and named layers, checks them, and edits only what changed. Figma works through a Figma connector.
+- **Works inside Photoshop.** Through [photoshop-mcp](https://github.com/alisaitteke/photoshop-mcp) it builds native PSDs with live text, smart objects and named layers, compares them with the approved design, and edits only what changed. Figma works through a Figma connector.
 - **Spends only what the job needs.** Fast, Professional and Advanced depth; cached analysis; cost tracking per job.
 
 ## How it works

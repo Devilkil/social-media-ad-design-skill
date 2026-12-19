@@ -1,6 +1,6 @@
 # Creative review panel
 
-Load in step 9 at Advanced depth (full panel) or Professional (three reviewers), and whenever the user asks for an independent review. One reviewer that also made the work is biased: it remembers its intentions and sees them in the result. The panel separates making from judging.
+Load in step 10 at Advanced depth (full panel) or Professional (three reviewers), and whenever the user asks for an independent review. One reviewer that also made the work is biased: it remembers its intentions and sees them in the result. The panel separates making from judging.
 
 ## 1. The panel
 Each reviewer gets only what a real viewer or client would have: the brief (one paragraph), the PNGs at full size and at 200 px, and for the brand reviewer the brand memory brief. **Not** the concept card, the reasons or the other reviewers' scores.

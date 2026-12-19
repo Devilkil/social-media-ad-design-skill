@@ -1,6 +1,6 @@
 # Cultural intelligence
 
-Load in step 5 when the work touches a festival, a language, a region, a community, a religion, or a moment in the news. Culture is where the strongest specific ideas come from, and where the costliest mistakes happen.
+Load in step 4 when the work touches a festival, a language, a region, a community, a religion, or a moment in the news. Culture is where the strongest specific ideas come from, and where the costliest mistakes happen.
 
 ## 1. Find the cultural truth
 Write two facts for each before you think of pictures:

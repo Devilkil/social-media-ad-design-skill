@@ -2,6 +2,34 @@
 
 Versions follow [Semantic Versioning](https://semver.org). A major version changes how you install or call the skill, a minor version adds something, and a patch fixes something.
 
+## [1.3.0] - 2026-12-19
+
+A speed, clarity and reliability update.
+
+### Measured
+Blind test on four briefs, three AI judges, 12 votes ([details](https://github.com/Devilkil/social-media-ad-design-skill/blob/main/benchmark/results.md)):
+- v1.3 was picked 7 times, v1.2 twice and the same model without the skill 3 times. Clarity rose from 6.5 to 7.8 and craft from 6.2 to 6.9.
+- Against v1.2, total tokens fell 9% and time fell 31%. The skill's extra cost over the plain model fell 62% in tokens and 48% in time.
+- **Not improved:** tool calls (41 against 38), and idea scores, which are level with v1.2 and the plain model. The targets of 30–50% fewer tokens, 40–50% fewer tool calls and half the time were not met in total. No human judges yet.
+
+### Added
+- `check.py`: one call renders, validates and runs the slop checks, and skips unchanged files. `gate` refuses delivery when a required check is missing or failed, the job is over budget, or a budget is set and no usage was logged.
+- Photoshop: stable layer ids, coloured words kept inside one text layer, drawings placed as one artwork layer (`render.py --art`), images scaled to their box, and `ps_plan.py fidelity`, a pixel comparison with the approved render.
+- `concept_check.py --embed`: optional multilingual matching with a model you already have. Never downloads one. Not yet measured.
+
+### Changed
+- `SKILL.md` is less than half as long. The detail moved to `references/workflow-detail.md`, which Fast depth doesn't load.
+- Photoshop revisions cover tracking, leading, alignment, text box, opacity and images, and hide removed layers instead of deleting them.
+- `job_cost.py` shows unmeasured usage as n/a, not 0.
+- Concept files can use numbered lists or plain lines, not only `-` bullets.
+
+### Fixed
+- Test runs on `main` were cancelled when GitHub had no free macOS runners. Newer pushes now replace older runs.
+- Changing text in Photoshop dropped coloured words; revisions now restore them.
+
+### Known limits
+- The Photoshop route was tested in Photoshop 2027 on Windows, not on a real Mac.
+
 ## [1.2.0] - 2026-12-18
 
 ### Added
@@ -46,6 +74,7 @@ First stable release.
 ### Changed
 - References you add, your job log and extra feeds now live in `~/.social-media-ad-design/`, so updates don't erase them.
 
+[1.3.0]: https://github.com/Devilkil/social-media-ad-design-skill/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Devilkil/social-media-ad-design-skill/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Devilkil/social-media-ad-design-skill/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Devilkil/social-media-ad-design-skill/releases/tag/v1.0.0
